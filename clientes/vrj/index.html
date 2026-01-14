@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VRJ Energia Solar - Transforme Luz em Investimento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/logo.png" sizes="64x64" type="image/png">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <!-- Botão Hamburguer no lado esquerdo (mobile) -->
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <!-- Logo (aparece apenas no desktop) -->
+            <div class="logo">
+                <span></span>
+            </div>
+            
+            <!-- Menu de navegação (desktop) -->
+            <nav id="mainNav">
+                <a href="#home">Home</a>
+                <a href="#missao">Sobre Nós</a>
+                <a href="#serviços">Produtos</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#simular">Simular</a>
+                <a id="anim" href="#contato">Contato</a>
+            </nav>
+            
+            <!-- Botão CTA Desktop (canto direito) -->
+            <button onclick="redirect()" class="cta-header-desktop">Solicitar Orçamento</button>
+            
+            <!-- Botão CTA Mobile (aparece apenas no mobile) -->
+            <button onclick="redirect()" class="cta-header-mobile">Solicitar</button>
+        </div>
+    </header>
+    
+    <section id="home" class="hero">
+        <!-- Logo pequeninha no fundo do hero -->
+        <img src="assets/logo.png" alt="VRJ Energia Solar" class="hero-logo">
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Transforme sua conta de luz em investimento!</h1>
+                <p>Soluções completas em energia solar com diagnóstico energético inteligente. Economia real,
+                    sustentabilidade garantida.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="smoothScroll('#simular')">
+                        <i class="fas fa-calculator"></i>
+                        Simular economia
+                    </button>
+                    <button onclick="openWhatsApp()" class="btn btn-secondary">
+                        <i class="fas fa-comments"></i>
+                        Falar com especialista
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <div class="stat-number">+357</div>
+                        <div class="stat-label">Projetos realizados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Economia na conta de luz</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4-5</div>
+                        <div class="stat-label">Anos de payback médio</div>
+                    </div>
+                </div>
+                <div id="missao"></div>
+            </div>
+        </div>
+        <img src="assets/seta.png" class="seta" onclick="smoothScroll('#missao')">
+    </section>
+    
+    <div class="about-container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Sobre a VRJ Energia Solar</h2>
+                <p>Somos uma empresa especializada em soluções de energia solar fotovoltaica, comprometida em transformar a maneira como nossos clientes consomem e produzem energia.</p>
+                
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <h4>Experiência Comprovada</h4>
+                            <p>Mais de 357 projetos realizados com excelência e qualidade comprovada.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h4>Equipe Qualificada</h4>
+                            <p>Profissionais certificados e com vasta experiência no setor de energia solar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Garantia e Suporte</h4>
+                            <p>Oferecemos garantia estendida e suporte completo pós-instalação.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <h4>Sustentabilidade</h4>
+                            <p>Contribuímos para um futuro mais sustentável e consciente energeticamente.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="about-cta">Junte-se a centenas de clientes satisfeitos que já transformaram sua conta de luz em investimento!</p>
+            </div>
+            
+            <div class="about-image">
+                <div class="team-carousel">
+                    <div class="carousel-container">
+                        <div class="carousel-track">
+                            <div class="carousel-slide active">
+                                <div class="team-image">
+                                    <i class="fas fa-solar-panel"></i>
+                                    <p>Equipe VRJ Energia Solar</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="team-image">
+                                    <i class="fas fa-users"></i>
+                                    <p>Nossos Especialistas</p>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="team-image">
+                                    <i class="fas fa-tools"></i>
+                                    <p>Instalação Profissional</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-prev" onclick="prevTeamSlide()">‹</button>
+                        <div class="carousel-dots">
+                            <span class="dot active" onclick="goToTeamSlide(0)"></span>
+                            <span class="dot" onclick="goToTeamSlide(1)"></span>
+                            <span class="dot" onclick="goToTeamSlide(2)"></span>
+                        </div>
+                        <button class="carousel-next" onclick="nextTeamSlide()">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <section id="serviços" class="services-section">
+        <div class="section-title">
+            <h2>Nossos Produtos</h2>
+            <p>Saiba como a VRJ Energia Solar pode te ajudar</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image1">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Residências</h3>
+                    <p>Economia que cabe no seu telhado</p>
+                    <p>Com energia solar, sua casa economiza até 95% na conta de luz. Mais conforto, valorização e
+                        retorno garantido.</p>
+                    <ul class="service-features">
+                        <li>Instalação completa</li>
+                        <li>Projeto personalizado</li>
+                        <li>Financiamento facilitado</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image2">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Empresas</h3>
+                    <p>Energia Solar para Reduzir Custos Empresariais</p>
+                    <p>Reduza os custos fixos e ganhe previsibilidade com energia solar. Projetamos soluções ideais para
+                        comércios, galpões e indústrias, do estudo à homologação.</p>
+                    <ul class="service-features">
+                        <li>Redução de custos operacionais</li>
+                        <li>ROI em poucos anos</li>
+                        <li>Sustentabilidade corporativa</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-image3">
+                    <i class="fas fa-tractor"></i>
+                </div>
+                <div class="service-content">
+                    <h3>Propriedades Rurais</h3>
+                    <p>Energia que move o campo</p>
+                    <p>Energia solar sob medida para irrigação, resfriadores, bombas e toda a sua operação. Mais
+                        produção, menos custo — mesmo longe da rede.</p>
+                    <ul class="service-features">
+                        <li>Sistemas isolados</li>
+                        <li>Bombeamento solar</li>
+                        <li>Autonomia energética</li>
+                    </ul>
+                    <div id="depoimentos"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="testimonials-section">
+        <div class="section-title" style="color: white;">
+            <h2 style="color: white;">Depoimentos</h2>
+            <p style="color: rgba(255,255,255,0.9);">Veja o que os clientes estão falando da nossa empresa</p>
+        </div>
+        
+        <div class="testimonials-video-container">
+            <div class="testimonials-slider">
+                <div class="testimonials-container">
+                    <div class="testimonial-track">
+                        <div class="testimonial-card active" data-video="video1">
+                            <div class="testimonial-text">
+                                "Estava pagando mais de R$800 por mês de energia. Depois que instalei com a VRJ, minha conta
+                                caiu para menos de R$80. O atendimento foi excelente e todo o processo foi muito bem
+                                explicado. Hoje indico para todo mundo!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">WG</div>
+                                <div class="author-info">
+                                    <h4>Wesley Garcia</h4>
+                                    <p>Guará/SP</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card" data-video="video2">
+                            <div class="testimonial-text">
+                                "Excelente trabalho da equipe VRJ! Instalação rápida e profissional. Minha empresa reduziu
+                                92% na conta de energia em apenas 2 meses. Super recomendo!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">MC</div>
+                                <div class="author-info">
+                                    <h4>Maria Clara</h4>
+                                    <p>Empresária - Ribeirão Preto/SP</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card" data-video="video3">
+                            <div class="testimonial-text">
+                                "Para nossa propriedade rural foi uma revolução! Conseguimos automatizar a irrigação com
+                                energia solar e reduzir custos em mais de 85%. Atendimento diferenciado!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">JS</div>
+                                <div class="author-info">
+                                    <h4>João Silva</h4>
+                                    <p>Produtor Rural - Franca/SP</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-prev" onclick="prevTestimonial()">‹</button>
+                    <div class="carousel-dots">
+                        <span class="dot active" onclick="goToTestimonial(0)"></span>
+                        <span class="dot" onclick="goToTestimonial(1)"></span>
+                        <span class="dot" onclick="goToTestimonial(2)"></span>
+                    </div>
+                    <button class="carousel-next" onclick="nextTestimonial()">›</button>
+                </div>
+            </div>
+            
+            <div class="testimonials-video">
+                <div class="video-container active" id="video1">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Depoimento Wesley Garcia</p>
+                    </div>
+                </div>
+                <div class="video-container" id="video2">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Depoimento Maria Clara</p>
+                    </div>
+                </div>
+                <div class="video-container" id="video3">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Depoimento João Silva</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="simular" class="simulator-section">
+        <div class="section-title">
+            <h2>Simule seu sistema</h2>
+            <p>Preencha os dados abaixo para dimensionar o seu sistema de energia solar</p>
+        </div>
+        <div class="simulator-container">
+            <div class="form-group">
+                <label>Para começar, digite o valor da sua conta de energia</label><br>
+            </div>
+            <div class="form-group">
+                <label>Valor da conta (R$)</label>
+                <input id="valor_energia" type="text" class="form-input" placeholder="Ex: 59,34">
+            </div>
+            <button id="calcular" class="btn btn-primary">
+                <i class="fas fa-calculator"></i>
+                Simular economia
+            </button>
+            <div id="result" class="result-box"></div>
+        </div>
+    </section>
+    
+    <footer id="contato">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon"></div>
+                    </div>
+                    <p class="footer-description">
+                        Transformando luz solar em economia e sustentabilidade para residências, empresas e propriedades
+                        rurais.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Nossos Serviços</h3>
+                        <ul>
+                            <li><a href="#serviços">Energia Solar Residencial</a></li>
+                            <li><a href="#serviços">Energia Solar Empresarial</a></li>
+                            <li><a href="#serviços">Energia Solar Rural</a></li>
+                            <li><a href="#serviços">Projetos Personalizados</a></li>
+                            <li><a href="#serviços">Manutenção de Sistemas</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Links Rápidos</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#missao">Sobre Nós</a></li>
+                            <li><a href="#serviços">Produtos</a></li>
+                            <li><a href="#depoimentos">Depoimentos</a></li>
+                            <li><a href="#simular">Simular Economia</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contato</h3>
+                        <div class="contact-info">
+                            <div class="contact-item" onclick="openWhatsApp()" style="cursor: pointer;">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>(16) 99139-2282</span>
+                            </div>
+                            <div class="contact-item" onclick="openWhatsApp()" style="cursor: pointer;">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>(16) 99390-5658</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>vrjenergiasolar@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Atendemos toda região</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Seg - Sex: 8h às 18h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 VRJ Energia Solar. Todos os direitos reservados.</p>
+                </div>
+                <div class="footer-policy">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="social-float">
+        <a class="social-icon facebook"
+            onclick="window.open('https://www.facebook.com/share/17PUvpkVav/?mibextid=wwXIfr', '_blank')">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a class="social-icon instagram" onclick="window.open('https://www.instagram.com/vrj_solar/', '_blank')">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <div class="whatsapp-float" onclick="openWhatsApp()">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+    </div>
+    
+    <!-- Modal de seleção do WhatsApp -->
+    <div id="whatsappModal" class="whatsapp-modal">
+        <div class="whatsapp-modal-content">
+            <div class="whatsapp-modal-header">
+                <h3>Escolha um contato do WhatsApp</h3>
+                <span class="whatsapp-modal-close" onclick="closeWhatsAppModal()">&times;</span>
+            </div>
+            <div class="whatsapp-modal-body">
+                <div class="whatsapp-option" onclick="openWhatsAppNumber('5516991392282')">
+                    <i class="fab fa-whatsapp"></i>
+                    <div class="whatsapp-option-info">
+                        <span class="whatsapp-option-name">Rubens</span>
+                        <span class="whatsapp-option-number">(16) 99139-2282</span>
+                    </div>
+                </div>
+                <div class="whatsapp-option" onclick="openWhatsAppNumber('5516993905658')">
+                    <i class="fab fa-whatsapp"></i>
+                    <div class="whatsapp-option-info">
+                        <span class="whatsapp-option-name">Eduardo</span>
+                        <span class="whatsapp-option-number">(16) 99390-5658</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
